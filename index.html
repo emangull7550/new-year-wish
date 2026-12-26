@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Year 2027 Surprise</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="falling-layer" id="fallingLayer"></div>
+
+  <!-- PASSWORD SCREEN -->
+  <section class="screen active" id="passwordScreen">
+    <div class="lock-card">
+      <div class="lock-icon">🔐</div>
+      <p class="small-heading">A LITTLE SURPRISE AWAITS</p>
+      <h1>Something Special 💗</h1>
+      <p>Enter the secret password to continue</p>
+
+      <form id="passwordForm">
+        <input
+  type="text"
+  id="passwordInput"
+  placeholder="Enter password"
+  autocomplete="off"
+  inputmode="numeric"
+  maxlength="4"
+>
+        <button type="submit">Unlock Surprise ✨</button>
+      </form>
+
+      <p id="errorMessage"></p>
+    </div>
+  </section>
+
+  <!-- HAPPY NEW YEAR SCREEN -->
+  <section class="screen" id="newYearScreen">
+    <div class="center-content">
+      <div class="sparkle">✦ ✧ ✦</div>
+      <p class="small-heading">A NEW BEGINNING</p>
+      <h1 class="pink-title">Happy New Year</h1>
+     <h2 class="pink-title">MERA BCHA </h2>
+  <h3 class="year">2027</h3>
+      <p class="subtitle">May this year bring beautiful moments ✨</p>
+    </div>
+  </section>
+
+  <!-- SPECIAL MESSAGE SCREEN -->
+  <section class="screen" id="specialScreen">
+    <div class="center-content">
+      <div class="heart">💗</div>
+      <h1 class="special-title" id="specialText"></h1>
+      <p class="subtitle">A little reminder of how special you are.</p>
+    </div>
+  </section>
+
+  <!-- LETTER CARDS SCREEN -->
+  <section class="screen" id="letterScreen">
+    <div class="letter-area">
+      <p class="small-heading">A LITTLE NEW YEAR GIFT</p>
+      <h1 class="letter-heading">A Letter For You 💌</h1>
+
+      <div class="letter-card">
+        <div class="letter-decoration">♥</div>
+        <h2>Happy New Year!</h2>
+        <div class="letter-line"></div>
+        <p id="letterText"></p>
+        <div class="letter-footer">With warm wishes, ♡</div>
+      </div>
+
+      <button id="nextLetter" class="pink-button hidden">
+        Read Another Wish 💗
+      </button>
+    </div>
+  </section>
+
+  <!-- FINAL SCREEN -->
+  <section class="screen" id="finalScreen">
+    <div class="center-content">
+      <div class="final-hearts">💗 ✨ 💗</div>
+      <h1 class="pink-title">Happy New Year</h1>
+      <h2 class="year">2027</h2>
+      <p class="final-message">
+        Here's to new memories, endless smiles,
+        and beautiful beginnings.
+      </p>
+      <button onclick="location.reload()" class="pink-button">
+        Replay Surprise ↻
+      </button>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

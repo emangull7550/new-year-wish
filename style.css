@@ -1,0 +1,367 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow: hidden;
+  background: #08050b;
+  color: white;
+  font-family: Georgia, serif;
+}
+
+
+.screen {
+  min-height: 100vh;
+  width: 100%;
+  position: absolute;
+  inset: 0;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 25px;
+  overflow-y: auto;
+  background: transparent;
+  z-index: 2;
+}
+
+
+.screen.active {
+  display: flex;
+  animation: screenIn 1s ease;
+}
+
+@keyframes screenIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+
+/* CONTINUOUS I LOVE YOU RAIN */
+
+.falling-layer {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.floating-column {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  overflow: hidden;
+  color: #ff69b4;
+  font-size: 17px;
+  font-weight: bold;
+  line-height: 1.15;
+  text-align: center;
+  text-shadow: 0 0 8px #ff1493, 0 0 16px #ff1493;
+  opacity: 0.8;
+}
+
+.stream-track {
+  display: flex;
+  flex-direction: column;
+  animation: continuousRain linear infinite;
+}
+
+.stream-copy {
+  display: block;
+  white-space: nowrap;
+}
+
+@keyframes continuousRain {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+
+/* PASSWORD */
+
+.lock-card {
+  width: min(420px, 92vw);
+  padding: 42px 28px;
+  border: 1px solid #ff65aa;
+  border-radius: 24px;
+  background: rgba(28, 9, 24, 0.88);
+  box-shadow: 0 0 35px #e82b873d, inset 0 0 25px #ff4d9b12;
+  position: relative;
+  z-index: 6;
+}
+
+.lock-icon {
+  font-size: 52px;
+  margin-bottom: 20px;
+  animation: softFloat 2.5s ease-in-out infinite;
+}
+
+.small-heading {
+  color: #ff8cbd;
+  letter-spacing: 4px;
+  font-size: 11px;
+  margin-bottom: 18px;
+}
+
+.lock-card h1 {
+  color: #ff91c4;
+  font-size: 32px;
+  margin-bottom: 15px;
+  text-shadow: 0 0 15px #ff4c9e;
+}
+
+.lock-card p:not(.small-heading) {
+  color: #e9cbdc;
+  font-size: 14px;
+  margin-bottom: 22px;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #f45a9f;
+  border-radius: 12px;
+  background: #100811;
+  color: white;
+  text-align: center;
+  outline: none;
+  font-size: 17px;
+  margin-bottom: 15px;
+}
+
+input:focus {
+  box-shadow: 0 0 15px #ff4b9c;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+}
+
+.lock-card button,
+.pink-button {
+  padding: 14px 25px;
+  border-radius: 30px;
+  color: white;
+  font-size: 15px;
+  background: linear-gradient(100deg, #e83d91, #ff79b5);
+  box-shadow: 0 0 20px #f33b91a0;
+  transition: 0.3s;
+}
+
+.lock-card button:hover,
+.pink-button:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 30px #ff4a9e;
+}
+
+#errorMessage {
+  color: #ff8cae !important;
+  margin-top: 16px;
+  min-height: 18px;
+}
+
+/* NEW YEAR */
+
+.center-content {
+  width: min(800px, 95%);
+  position: relative;
+  z-index: 6;
+}
+
+.sparkle {
+  color: #ffb6d6;
+  font-size: 35px;
+  letter-spacing: 15px;
+  margin-bottom: 25px;
+  animation: sparkle 2s infinite alternate;
+}
+
+.pink-title {
+  font-size: clamp(38px, 8vw, 76px);
+  color: #ff78b7;
+  text-shadow: 0 0 12px #ff3b98, 0 0 35px #ff3b98;
+  animation: titleGlow 2s infinite alternate;
+}
+
+.year {
+  font-size: clamp(65px, 14vw, 125px);
+  color: #ffd2e5;
+  text-shadow: 0 0 15px #ff4c9e, 0 0 40px #ff4c9e;
+  margin: 8px 0;
+  letter-spacing: 8px;
+}
+
+.subtitle {
+  color: #f6c9df;
+  font-size: clamp(14px, 3vw, 19px);
+  margin-top: 20px;
+  letter-spacing: 1px;
+}
+
+@keyframes titleGlow {
+  from { text-shadow: 0 0 10px #ff3b98; }
+  to { text-shadow: 0 0 30px #ff3b98, 0 0 55px #ff3b98; }
+}
+
+@keyframes sparkle {
+  from { opacity: 0.45; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1.1); }
+}
+
+@keyframes softFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+/* SPECIAL MESSAGE */
+
+.heart {
+  font-size: 75px;
+  margin-bottom: 25px;
+  animation: heartbeat 1.2s infinite;
+}
+
+.special-title {
+  color: #ff8cbd;
+  font-size: clamp(38px, 9vw, 75px);
+  text-shadow: 0 0 20px #ff3b98;
+  min-height: 90px;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.18); }
+}
+
+/* LETTER */
+
+.letter-area {
+  width: min(520px, 94vw);
+  position: relative;
+  z-index: 6;
+}
+
+.letter-heading {
+  color: #ff8cbd;
+  font-size: clamp(27px, 6vw, 40px);
+  margin-bottom: 25px;
+  text-shadow: 0 0 15px #ff3b98;
+}
+
+.letter-card {
+  position: relative;
+  min-height: 300px;
+  padding: 35px 28px;
+  background: linear-gradient(145deg, #fff4f8, #f9dce9);
+  color: #53233b;
+  border-radius: 8px;
+  box-shadow: 0 0 30px #ff58a46b;
+  border: 2px dashed #e58caf;
+  transform: rotate(-1deg);
+  animation: cardAppear 1s ease;
+}
+
+@keyframes cardAppear {
+  from { opacity: 0; transform: translateY(35px) rotate(-4deg); }
+  to { opacity: 1; transform: translateY(0) rotate(-1deg); }
+}
+
+.letter-decoration {
+  color: #ed4d91;
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.letter-card h2 {
+  font-size: 26px;
+  color: #b83270;
+  margin-bottom: 20px;
+}
+
+.letter-line {
+  width: 60px;
+  height: 2px;
+  background: #e88bb2;
+  margin: 0 auto 20px;
+}
+
+#letterText {
+  font-size: 16px;
+  line-height: 1.9;
+  min-height: 115px;
+  white-space: pre-line;
+}
+
+.letter-footer {
+  margin-top: 20px;
+  color: #b83270;
+  font-style: italic;
+}
+
+.pink-button {
+  margin-top: 25px;
+}
+
+.hidden {
+  display: none;
+}
+
+/* FINAL */
+
+.final-hearts {
+  font-size: 42px;
+  margin-bottom: 25px;
+  animation: softFloat 2s infinite;
+}
+
+.final-message {
+  color: #f4c5dc;
+  font-size: 17px;
+  line-height: 1.8;
+  max-width: 500px;
+  margin: 25px auto;
+}
+
+/* SMALL SCREENS */
+
+@media (max-width: 480px) {
+  .lock-card {
+    padding: 35px 20px;
+  }
+
+  .letter-card {
+    padding: 28px 20px;
+  }
+
+  #letterText {
+    font-size: 14px;
+  }
+
+  .small-heading {
+    letter-spacing: 2px;
+  }
+}
+.letter-card {
+  position: relative;
+  z-index: 10;
+  background: linear-gradient(145deg, #fff4f8, #f9dce9);
+}
+
+.letter-area {
+  position: relative;
+  z-index: 10;
+  background: #100713;
+  padding: 25px;
+  border-radius: 18px;
+}
